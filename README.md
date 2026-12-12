@@ -1,6 +1,6 @@
 # Taskflow AI – Employee Work Log & Daily Sync-Up Management System
 
-**Live Deployment:** [https://worklogger-app.vercel.app/](https://worklogger-app.vercel.app/)
+**Live Deployment:** [https://taskflow-ai-seven-eta.vercel.app/](https://taskflow-ai-seven-eta.vercel.app/)
 
 **Taskflow AI** is a full-stack enterprise productivity and team reporting web application built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Express**, **Firebase (Auth & Cloud Firestore)**, and optional **Google Gemini** (`@google/genai` for Admin overall reports). It enables authenticated employees to record structured daily work logs and daily sync-ups instantaneously in the browser (**100% Zero-LLM voice capture & deterministic parsing**), while giving Admins an organized **Employee → Day-Wise** drilldown and real-time streamed AI-powered **Day-Wise & Week-Wise Overall Sync-Up Reports**.
 
