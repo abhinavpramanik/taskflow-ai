@@ -150,6 +150,29 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidAssignedTask(data) {
+      return data.keys().hasAll([
+          'employeeUid', 'employeeName', 'employeeId', 'title', 'description',
+          'assignedByUid', 'assignedByName', 'completed', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'employeeUid', 'employeeName', 'employeeId', 'title', 'description',
+          'assignedByUid', 'assignedByName', 'completed', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.employeeUid)
+        && data.employeeName is string && data.employeeName.size() >= 1 && data.employeeName.size() <= 120
+        && data.employeeId is string && data.employeeId.size() >= 2 && data.employeeId.size() <= 40
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 1000
+        && isValidId(data.assignedByUid)
+        && data.assignedByName is string && data.assignedByName.size() >= 1 && data.assignedByName.size() <= 120
+        && data.completed is bool
+        && (data.completedAt is timestamp || data.completedAt == null)
+        && ((data.completed && data.completedAt is timestamp) || (!data.completed && data.completedAt == null))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidCategory(data) {
       return data.keys().hasAll(['name', 'description', 'active', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['name', 'description', 'active', 'createdAt', 'updatedAt'])
@@ -456,6 +479,43 @@ service cloud.firestore {
       allow delete: if isValidId(presetId)
         && isActiveUser()
         && existing().employeeUid == request.auth.uid;
+    }
+
+    // Collection: assignedTasks (super admins assign; employees update their own checkbox state)
+    match /assignedTasks/{taskId} {
+      allow get: if isValidId(taskId) && isVerified()
+        && (isSuperAdmin() || existing().employeeUid == request.auth.uid);
+      allow list: if isVerified()
+        && (isSuperAdmin() || existing().employeeUid == request.auth.uid);
+      allow create: if isValidId(taskId)
+        && isSuperAdmin()
+        && isValidAssignedTask(incoming())
+        && incoming().assignedByUid == request.auth.uid
+        && incoming().completed == false
+        && incoming().completedAt == null
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(incoming().employeeUid))
+        && get(/databases/$(database)/documents/users/$(incoming().employeeUid)).data.role == 'employee'
+        && get(/databases/$(database)/documents/users/$(incoming().employeeUid)).data.accountStatus == 'active';
+      allow update: if isValidId(taskId)
+        && isVerified()
+        && isValidAssignedTask(incoming())
+        && incoming().employeeUid == existing().employeeUid
+        && incoming().employeeName == existing().employeeName
+        && incoming().employeeId == existing().employeeId
+        && incoming().assignedByUid == existing().assignedByUid
+        && incoming().assignedByName == existing().assignedByName
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isSuperAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'completed', 'completedAt', 'updatedAt'])) ||
+          (isActiveUser()
+            && existing().employeeUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'completedAt', 'updatedAt']))
+        );
+      allow delete: if isValidId(taskId) && isSuperAdmin();
     }
 
     // Collection: categories

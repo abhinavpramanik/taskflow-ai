@@ -8,6 +8,7 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import { AppView, Holiday, WorkLog } from '../types';
+import { MyAssignedTasks } from './MyAssignedTasks';
 import { useAuth } from '../contexts/AuthContext';
 import {
   enumerateDateRange,
@@ -167,6 +168,8 @@ export const EmployeeDashboard: React.FC<EmployeeDashboardProps> = ({
           </button>
         </div>
       </section>
+
+      <MyAssignedTasks />
 
       <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {statCards.map((card) => (

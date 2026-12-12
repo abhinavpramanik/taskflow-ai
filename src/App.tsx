@@ -33,6 +33,7 @@ import { ProfileSettings } from './components/ProfileSettings';
 import { DailySyncUpRecorder } from './components/DailySyncUpRecorder';
 import { AdminSyncUps } from './components/AdminSyncUps';
 import { SuperAdminPerformanceReports } from './components/SuperAdminPerformanceReports';
+import { AdminTaskAssignments } from './components/AdminTaskAssignments';
 
 const AuthenticatedWorkspace: React.FC = () => {
   const { userProfile, categories, holidays } = useAuth();
@@ -152,6 +153,10 @@ const AuthenticatedWorkspace: React.FC = () => {
       setCurrentView(isAdmin ? 'admin-dashboard' : 'employee-dashboard');
       return;
     }
+    if (view === 'admin-task-assignments' && !isSuperAdmin) {
+      setCurrentView(isAdmin ? 'admin-dashboard' : 'employee-dashboard');
+      return;
+    }
     if (view !== 'admin-all-logs') setFocusedLogEmployeeUid(null);
     if (view !== 'admin-syncups') setFocusedSyncUpEmployeeUid(null);
     setCurrentView(view);
@@ -190,6 +195,8 @@ const AuthenticatedWorkspace: React.FC = () => {
       ? 'employee-dashboard'
       : currentView === 'admin-performance-reports' && !isSuperAdmin
         ? 'admin-dashboard'
+        : currentView === 'admin-task-assignments' && !isSuperAdmin
+          ? 'admin-dashboard'
         : currentView;
 
   return (
@@ -321,6 +328,10 @@ const AuthenticatedWorkspace: React.FC = () => {
           dailySyncUps={allDailySyncUps}
           holidays={holidays}
         />
+      )}
+
+      {safeView === 'admin-task-assignments' && isSuperAdmin && (
+        <AdminTaskAssignments employees={allEmployees} />
       )}
 
       {safeView === 'admin-settings' && isAdmin && (

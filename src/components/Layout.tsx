@@ -4,6 +4,7 @@ import {
   Bell,
   BookmarkPlus,
   CalendarDays,
+  ClipboardCheck,
   FileSpreadsheet,
   FolderKanban,
   History,
@@ -61,6 +62,7 @@ const ADMIN_NAV: NavItem[] = [
     icon: Award,
     superAdminOnly: true,
   },
+  { id: 'admin-task-assignments', label: 'Assign Tasks', icon: ClipboardCheck, superAdminOnly: true },
   { id: 'admin-holidays', label: 'Holiday Management', icon: CalendarDays },
   { id: 'admin-categories', label: 'Categories', icon: FolderKanban },
   { id: 'admin-reports', label: 'Reports & Exports', icon: FileSpreadsheet },
@@ -84,6 +86,7 @@ const VIEW_TITLES: Record<AppView, string> = {
   'admin-categories': 'Work Categories',
   'admin-reports': 'Organization Reports & Exports',
   'admin-performance-reports': 'Employee Performance Reports',
+  'admin-task-assignments': 'Employee Task Assignments',
   'admin-settings': 'Settings & Access Control',
 };
 

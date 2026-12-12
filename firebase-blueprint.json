@@ -28,6 +28,25 @@
       },
       "required": ["uid", "employeeId", "createdAt"]
     },
+    "AssignedTask": {
+      "title": "AssignedTask",
+      "description": "A task assigned by a super admin to one employee, with a completion checkbox controlled by the employee.",
+      "type": "object",
+      "properties": {
+        "employeeUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "employeeId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "assignedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "assignedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": ["string", "null"], "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeUid", "employeeName", "employeeId", "title", "description", "assignedByUid", "assignedByName", "completed", "completedAt", "createdAt", "updatedAt"]
+    },
     "WorkLog": {
       "title": "WorkLog",
       "description": "Daily employee work log entry or auto-saved draft.",
@@ -353,6 +372,10 @@
     "/workLogs/{logId}": {
       "schema": { "$ref": "#/entities/WorkLog" },
       "description": "Work log entries and drafts."
+    },
+    "/assignedTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AssignedTask" },
+      "description": "Tasks assigned by super admins and completed by employees using a checkbox."
     },
     "/userPresets/{presetId}": {
       "schema": { "$ref": "#/entities/UserPreset" },

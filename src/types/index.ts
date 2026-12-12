@@ -143,6 +143,21 @@ export interface WorkLog {
   submittedAt?: Timestamp | null;
 }
 
+export interface AssignedTask {
+  id: string;
+  employeeUid: string;
+  employeeName: string;
+  employeeId: string;
+  title: string;
+  description: string;
+  assignedByUid: string;
+  assignedByName: string;
+  completed: boolean;
+  createdAt?: Timestamp;
+  updatedAt?: Timestamp;
+  completedAt?: Timestamp | null;
+}
+
 export interface UserPreset {
   id: string;
   employeeUid: string;
@@ -245,6 +260,7 @@ export type AppView =
   | 'admin-categories'
   | 'admin-reports'
   | 'admin-performance-reports'
+  | 'admin-task-assignments'
   | 'admin-settings';
 
 export interface ParsedVoiceEntry {
