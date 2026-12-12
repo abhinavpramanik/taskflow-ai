@@ -18,6 +18,7 @@ import {
   Mail,
   RefreshCw,
   ShieldAlert,
+  Sparkles,
   UserPlus,
 } from 'lucide-react';
 import { auth } from '../lib/firebase';
@@ -32,6 +33,11 @@ import {
 } from '../types';
 
 type AuthScreen = 'login' | 'register' | 'forgot-password';
+
+const DEMO_ACCOUNT = {
+  email: 'dumdisankabhattula00@gmail.com',
+  password: 'Prasad@123',
+};
 
 function formatAuthError(err: unknown): string {
   const code = (err as { code?: string })?.code || '';
@@ -319,6 +325,23 @@ export const AuthPages: React.FC = () => {
                   {submitting ? 'Signing in...' : 'Sign In'}
                 </button>
               </form>
+
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => {
+                  setEmail(DEMO_ACCOUNT.email);
+                  setPassword(DEMO_ACCOUNT.password);
+                  setError(null);
+                  setInfoMessage('Demo sign-in details filled in. Select Sign In to continue.');
+                }}
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:opacity-50"
+              >
+                <Sparkles className="h-4 w-4" /> Try demo account
+              </button>
+              {infoMessage && (
+                <p role="status" className="mt-2 text-center text-xs text-emerald-800">{infoMessage}</p>
+              )}
 
               <div className="my-6 flex items-center gap-3">
                 <div className="h-px flex-1 bg-slate-200" />
