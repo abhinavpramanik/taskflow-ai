@@ -1,0 +1,6 @@
+{
+  "name": "Worklogger AI",
+  "description": "Worklogger AI: Enterprise employee work log management, voice-to-worklog AI capture, daily sync-up recording, admin day/week AI reports, and formatted Excel/CSV reporting.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
