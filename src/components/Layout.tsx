@@ -4,7 +4,6 @@ import {
   Bell,
   BookmarkPlus,
   CalendarDays,
-  Clock,
   FileSpreadsheet,
   FolderKanban,
   History,
@@ -21,6 +20,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { AppView } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { markNotificationRead } from '../lib/firestoreService';
@@ -113,13 +113,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
-      <div className="h-16 px-5 flex items-center gap-2.5 border-b border-slate-200 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center text-white shrink-0">
-          <Clock className="w-4 h-4" />
-        </div>
-        <span className="text-lg font-bold tracking-tight text-slate-900 font-display truncate">
-          Worklogger AI
-        </span>
+      <div className="h-16 px-4 flex items-center border-b border-slate-200 shrink-0">
+        <BrandLogo size="compact" />
       </div>
 
       {isAdmin && (

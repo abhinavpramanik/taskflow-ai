@@ -305,7 +305,7 @@ function escapeCsvCell(value: string | number | null | undefined): string {
   return str;
 }
 
-export function exportDateWiseCsv(dataset: DateWiseReportDataset, filenamePrefix = 'WorkloggerAI_Report'): void {
+export function exportDateWiseCsv(dataset: DateWiseReportDataset, filenamePrefix = 'TaskflowAI_Report'): void {
   const isMultiEmployee = dataset.targetEmployees.length !== 1;
   const headers = isMultiEmployee
     ? [
@@ -475,7 +475,7 @@ function makeCellStyle(
   };
 }
 
-export function exportDateWiseExcel(dataset: DateWiseReportDataset, filenamePrefix = 'WorkloggerAI_Report'): void {
+export function exportDateWiseExcel(dataset: DateWiseReportDataset, filenamePrefix = 'TaskflowAI_Report'): void {
   const wb = XLSX.utils.book_new();
   const isMultiEmployee = dataset.targetEmployees.length !== 1;
 

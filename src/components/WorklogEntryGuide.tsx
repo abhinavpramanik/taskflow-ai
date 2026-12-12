@@ -195,7 +195,7 @@ export const WorklogEntryGuide: React.FC<WorklogEntryGuideProps> = ({
             <BookOpen className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
             <div>
               <h3 id="worklog-guide-modal-title" className="text-base font-semibold text-slate-900">
-                Worklogger Guide, Ideal Formats &amp; Do&apos;s and Don&apos;ts
+                Taskflow Guide, Ideal Formats &amp; Do&apos;s and Don&apos;ts
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 Default category is <span className="font-medium text-slate-700">GRIT</span> · Use a Google-affiliated email (Gmail / Google Workspace) · Voice parsing runs locally in your browser.
@@ -206,7 +206,7 @@ export const WorklogEntryGuide: React.FC<WorklogEntryGuideProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close Worklogger Guide"
+            aria-label="Close Taskflow Guide"
             className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 shrink-0"
           >
             <X className="w-4 h-4" />

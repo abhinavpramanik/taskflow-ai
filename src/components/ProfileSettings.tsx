@@ -62,7 +62,7 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({ mode, employee
     setSettingsSavedMsg(null);
     try {
       await updateAppSettings({
-        organizationName: orgName.trim() || 'Worklogger AI',
+        organizationName: orgName.trim() || 'Taskflow AI',
         timezone,
         standardDailyMinutes: Math.max(1, Math.min(16, standardHours)) * 60,
         requireEmailVerification: true,

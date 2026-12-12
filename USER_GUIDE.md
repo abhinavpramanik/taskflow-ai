@@ -1,6 +1,6 @@
-# Worklogger AI — User Guide, Ideal Formats & Do's and Don'ts
+# Taskflow AI — User Guide, Ideal Formats & Do's and Don'ts
 
-A practical handbook for employees and admins using **Worklogger AI** for daily **Work Logs** and **Morning / Evening Daily Sync-Ups**.
+A practical handbook for employees and admins using **Taskflow AI** for daily **Work Logs** and **Morning / Evening Daily Sync-Ups**.
 
 ---
 

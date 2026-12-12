@@ -1,8 +1,8 @@
-# Worklogger AI – Employee Work Log & Daily Sync-Up Management System
+# Taskflow AI – Employee Work Log & Daily Sync-Up Management System
 
 **Live Deployment:** [https://worklogger-app.vercel.app/](https://worklogger-app.vercel.app/)
 
-**Worklogger AI** is a full-stack enterprise productivity and team reporting web application built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Express**, **Firebase (Auth & Cloud Firestore)**, and optional **Google Gemini** (`@google/genai` for Admin overall reports). It enables authenticated employees to record structured daily work logs and daily sync-ups instantaneously in the browser (**100% Zero-LLM voice capture & deterministic parsing**), while giving Admins an organized **Employee → Day-Wise** drilldown and real-time streamed AI-powered **Day-Wise & Week-Wise Overall Sync-Up Reports**.
+**Taskflow AI** is a full-stack enterprise productivity and team reporting web application built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Express**, **Firebase (Auth & Cloud Firestore)**, and optional **Google Gemini** (`@google/genai` for Admin overall reports). It enables authenticated employees to record structured daily work logs and daily sync-ups instantaneously in the browser (**100% Zero-LLM voice capture & deterministic parsing**), while giving Admins an organized **Employee → Day-Wise** drilldown and real-time streamed AI-powered **Day-Wise & Week-Wise Overall Sync-Up Reports**.
 
 > **Guides & Deep Dive:** See [USER_GUIDE.md](./USER_GUIDE.md) for employee Do's & Don'ts, ideal voice/text templates, and time/break rules, and [HOW_IT_WORKS.md](./HOW_IT_WORKS.md) for the Zero-LLM architecture and **50-simultaneous-user** scaling checklist.
 
@@ -43,7 +43,7 @@
 - **Employee Dashboard**: Daily/weekly logged hours, submission status, quick actions, and upcoming holidays.
 - **Work Log History**: Searchable/filterable log history with edit history inspection (`auditLogs`) whenever a submitted log is revised.
 - **Holiday Calendar**: Organization-wide holiday schedule (*Public*, *Company*, *Special*, *Weekly*).
-- **Export Reports**: Styled Excel (`.xlsx` via `xlsx-js-style`) and CSV exports (`WorkloggerAI_*`) for individual employees or the entire organization.
+- **Export Reports**: Styled Excel (`.xlsx` via `xlsx-js-style`) and CSV exports (`TaskflowAI_*`) for individual employees or the entire organization.
 
 ### 5. Admin-Centric Drilldown & Streamed Overall AI Reports
 - **Role Switching**: Admins and Super Admins have an `Employee | Admin` workspace switcher in the sidebar.
@@ -107,7 +107,7 @@
 ├── firestore.rules                 # Hardened Firestore security rules
 ├── eslint.config.mjs               # ESLint config incl. @firebase/eslint-plugin-security-rules
 ├── .env.example                    # Environment variable template (Gemini + Google Sheets sync)
-├── metadata.json                   # Worklogger AI metadata & microphone capability declaration
+├── metadata.json                   # Taskflow AI metadata & microphone capability declaration
 └── src/
     ├── App.tsx                     # Root router (auth gates & employee/admin workspace)
     ├── types/index.ts              # Shared TypeScript interfaces, validation limits, admin helpers

@@ -1,5 +1,5 @@
 /**
- * Worklogger AI — Google Apps Script Sync Receiver
+ * Taskflow AI — Google Apps Script Sync Receiver
  *
  * Setup:
  * 1. Open your Google Spreadsheet -> Extensions -> Apps Script.
@@ -63,7 +63,7 @@ function jsonResponse_(payload) {
 function doGet() {
   return jsonResponse_({
     ok: true,
-    service: 'Worklogger AI Google Sheets Sync',
+    service: 'Taskflow AI Google Sheets Sync',
     timestamp: new Date().toISOString(),
   });
 }

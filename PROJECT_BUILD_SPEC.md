@@ -1,12 +1,12 @@
-# Worklogger AI — Complete From-Scratch Project Specification & AI Agent Build Blueprint
+# Taskflow AI — Complete From-Scratch Project Specification & AI Agent Build Blueprint
 
-This document contains every architectural, data-model, security, backend, frontend, AI-pipeline, and UX specification required for an AI coding agent (or engineer) to build **Worklogger AI** completely from scratch and match its full production functionality.
+This document contains every architectural, data-model, security, backend, frontend, AI-pipeline, and UX specification required for an AI coding agent (or engineer) to build **Taskflow AI** completely from scratch and match its full production functionality.
 
 ---
 
 ## 1. Product Overview & Core Principles
 
-**Worklogger AI** is a full-stack enterprise employee work logging, daily sync-up, and AI performance reporting web application.
+**Taskflow AI** is a full-stack enterprise employee work logging, daily sync-up, and AI performance reporting web application.
 
 ### Core Architectural Principles
 1. **Zero-LLM Browser Voice Capture for Employees**: Daily work log voice capture and Morning/Evening Daily Sync-Up voice capture run **100% locally in the browser** via the Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) + Web Audio API waveform meter + deterministic TypeScript parsing (`src/lib/voiceWorkLogParser.ts`). Zero audio uploads or LLM calls are needed for employee daily logging (`< 5 ms` parsing, `$0` per-log cost, scales cleanly to 50+ concurrent users).
@@ -60,8 +60,8 @@ GOOGLE_SHEET_URL=""
 ### `metadata.json`
 ```json
 {
-  "name": "Worklogger AI",
-  "description": "Worklogger AI: Enterprise employee work log management, voice-to-worklog AI capture, daily sync-up recording, admin day/week AI reports, and formatted Excel/CSV reporting.",
+  "name": "Taskflow AI",
+  "description": "Taskflow AI brings voice-first work logs, daily team updates, AI-powered insights, and shareable reports together in one clear workspace.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -34,7 +34,7 @@ interface AuthContextValue {
 
 const DEFAULT_SETTINGS: AppSettings = {
   id: 'app',
-  organizationName: 'Worklogger AI',
+  organizationName: 'Taskflow AI',
   timezone: DEFAULT_TIMEZONE,
   standardDailyMinutes: 480,
   requireEmailVerification: true,

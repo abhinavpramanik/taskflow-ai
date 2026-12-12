@@ -4,17 +4,57 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-50: #f7f8f4;
+  --color-slate-100: #eef1e9;
+  --color-slate-200: #e1e6dc;
+  --color-slate-300: #d0d8ca;
+  --color-slate-400: #a6b09f;
+  --color-slate-500: #788374;
+  --color-slate-600: #5e695a;
+  --color-slate-700: #465143;
+  --color-slate-800: #303d32;
+  --color-slate-900: #202a23;
+  --color-slate-950: #141b16;
+
+  --color-blue-50: #f1f5ed;
+  --color-blue-100: #e4ecdc;
+  --color-blue-200: #c9d8bd;
+  --color-blue-300: #a9c096;
+  --color-blue-400: #89a576;
+  --color-blue-500: #708e60;
+  --color-blue-600: #58774d;
+  --color-blue-700: #45603f;
+  --color-blue-800: #354b35;
+  --color-blue-900: #293d2f;
+  --color-blue-950: #18271d;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #f6f7f2;
+    background-image: radial-gradient(ellipse at 5% 0%, rgba(225, 233, 216, 0.3), transparent 35%);
+    color: #202a23;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+  }
+}
+
+@layer base {
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 180ms;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    --tw-ring-color: #78946a;
   }
 }
 

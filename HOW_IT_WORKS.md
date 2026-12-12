@@ -1,4 +1,4 @@
-# How Worklogger AI Works (100% Zero-LLM Voice Mode & 50-User Scalability Guide)
+# How Taskflow AI Works (100% Zero-LLM Voice Mode & 50-User Scalability Guide)
 
 This document explains how **Zero-LLM Voice Auto-Fill** (for Work Logs and Daily Sync-Ups) works end to end in your browser, why it is instantaneous, and what happens when **50 users use the app simultaneously**.
 

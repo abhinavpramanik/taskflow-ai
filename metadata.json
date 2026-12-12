@@ -1,6 +1,6 @@
 {
-  "name": "Worklogger AI",
-  "description": "Worklogger AI: Enterprise employee work log management, voice-to-worklog AI capture, daily sync-up recording, admin day/week AI reports, and formatted Excel/CSV reporting.",
+  "name": "Taskflow AI",
+  "description": "Taskflow AI brings voice-first work logs, daily team updates, AI-powered insights, and shareable reports together in one clear workspace.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

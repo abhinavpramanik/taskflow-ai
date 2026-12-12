@@ -13,7 +13,6 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
-  Clock,
   KeyRound,
   LogOut,
   Mail,
@@ -22,6 +21,8 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { auth } from '../lib/firebase';
+import LandingPage from './LandingPage';
+import BrandLogo from './BrandLogo';
 import { createUserProfileWithEmployeeId, isEmployeeIdAvailable } from '../lib/firestoreService';
 import { useAuth } from '../contexts/AuthContext';
 import {
@@ -61,6 +62,7 @@ function formatAuthError(err: unknown): string {
 }
 
 export const AuthPages: React.FC = () => {
+  const [showLanding, setShowLanding] = useState(true);
   const [screen, setScreen] = useState<AuthScreen>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -232,24 +234,35 @@ export const AuthPages: React.FC = () => {
     }
   };
 
+  if (showLanding) {
+    return (
+      <LandingPage
+        onSignIn={() => { setScreen('login'); setShowLanding(false); }}
+        onGetStarted={() => { setScreen('register'); setShowLanding(false); }}
+      />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex items-center justify-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white">
-            <Clock className="w-5 h-5" />
-          </div>
-          <span className="text-2xl font-bold tracking-tight text-slate-900 font-display">
-            Worklogger AI
-          </span>
-        </div>
-        <p className="mt-2 text-center text-sm text-slate-600">
-          Employee Work Log &amp; Daily Sync-Up Management System
+        <button
+          type="button"
+          onClick={() => setShowLanding(true)}
+          className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm hover:bg-white hover:text-slate-900"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to landing
+        </button>
+        <button type="button" onClick={() => setShowLanding(true)} className="mx-auto flex items-center justify-center">
+          <BrandLogo size="large" />
+        </button>
+        <p className="mt-3 text-center text-sm text-slate-600">
+          Work, daily updates, and team insights in one place
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white border border-slate-200 rounded-xl p-8">
+        <div className="bg-white/90 backdrop-blur border border-slate-200 rounded-2xl p-6 shadow-[0_24px_80px_-48px_rgba(38,61,50,.3)] sm:p-8">
           {screen === 'login' && (
             <>
               <h1 className="text-xl font-semibold text-slate-900 mb-1">Sign in to your account</h1>

@@ -159,13 +159,13 @@ export const ExportReports: React.FC<ExportReportsProps> = ({
 
   const filenamePrefix = useMemo(() => {
     if (!isAdminMode && userProfile) {
-      return `WorkloggerAI_${userProfile.employeeId}`;
+      return `TaskflowAI_${userProfile.employeeId}`;
     }
     if (effectiveEmpUid !== 'ALL') {
       const emp = employees.find((e) => e.uid === effectiveEmpUid);
-      if (emp) return `WorkloggerAI_${emp.employeeId}`;
+      if (emp) return `TaskflowAI_${emp.employeeId}`;
     }
-    return 'WorkloggerAI_Organization_Report';
+    return 'TaskflowAI_Organization_Report';
   }, [isAdminMode, userProfile, effectiveEmpUid, employees]);
 
   const targetSyncEmployees = useMemo(() => {
